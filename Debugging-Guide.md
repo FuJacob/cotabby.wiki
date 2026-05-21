@@ -18,7 +18,7 @@ Debug logging is gated so that user content never appears in production logs.
 
 Work through this decision tree:
 
-**1. Check the menu bar.** Open Tabby's menu -- does the status say anything useful?
+**1. Check the menu bar.** Open Tabby's menu - does the status say anything useful?
 
 **2. Is Tabby disabled?**
 - Globally turned off? Check the "Enable Globally" toggle.
@@ -30,7 +30,7 @@ Work through this decision tree:
 All these checks live in `SuggestionAvailabilityEvaluator.disabledReason()`.
 
 **3. Is the field recognized?**
-- Check `FocusSnapshot.capability` -- is it `.supported`?
+- Check `FocusSnapshot.capability` - is it `.supported`?
 - If `.unsupported` or `.blocked`, the AX tree isn't exposing a usable text field. See [[App Compatibility Notes]].
 
 **4. Is generation running?**
@@ -64,15 +64,15 @@ Check both if you see stale or repeated output.
 ## Model Crashes or Produces Empty Output
 
 - **Empty output:** Check `-tabby-debug` console for the raw model response. The normalizer may be stripping everything. If the model returns thinking tokens (e.g., `<think>`) the prompt should suppress them (see `LlamaPromptRenderer`).
-- **Crashes:** Check for `ggml_abort` in the crash log -- this usually means an oversized prompt exceeded the context window. Verify model file integrity with `ModelFileValidator`.
+- **Crashes:** Check for `ggml_abort` in the crash log - this usually means an oversized prompt exceeded the context window. Verify model file integrity with `ModelFileValidator`.
 
 ## Chrome / Electron Apps Behave Differently
 
 Chrome and Electron apps recycle Accessibility node identifiers (`CFHash` values) between polls. This makes `elementIdentifier` unreliable for tracking which field is focused.
 
 Tabby works around this using `processIdentifier` + `focusChangeSequence` instead. If you're debugging focus identity issues in these apps, check:
-- `SuggestionSessionReconciler` -- session continuity logic
-- `ContextBuffer` -- context accumulation across polls
+- `SuggestionSessionReconciler` - session continuity logic
+- `ContextBuffer` - context accumulation across polls
 
 ## Permissions Granted But Nothing Happens
 

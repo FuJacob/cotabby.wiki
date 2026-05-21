@@ -18,7 +18,7 @@ Via macOS Accessibility APIs (requires Accessibility permission):
 - **Application name** and bundle identifier
 - **Field role/subrole** for capability checks (e.g., is it a text field? is it secure?)
 
-Tabby **refuses to operate on secure fields** -- the `isSecure` flag from the AX tree gates this in `FocusSnapshotResolver`.
+Tabby **refuses to operate on secure fields** - the `isSecure` flag from the AX tree gates this in `FocusSnapshotResolver`.
 
 ## What's Optional
 
@@ -44,8 +44,8 @@ When adding features, follow these rules:
 
 1. **New context sources must be opt-in.** Add a setting toggle and gate the collection behind it. Route through `PromptContextSanitizer` before injecting into prompts.
 
-2. **No network calls in the suggestion pipeline.** If a future feature needs network access, it must be a separate, opt-in subsystem -- not wired into the generation path.
+2. **No network calls in the suggestion pipeline.** If a future feature needs network access, it must be a separate, opt-in subsystem - not wired into the generation path.
 
 3. **Debug logging of user content must be gated.** Use `TabbyDebugOptions.log(_:)` or check `TabbyDebugOptions.isEnabled` before printing anything that could contain user text.
 
-4. **New app/field exclusions go in the evaluator.** Use `SuggestionAvailabilityEvaluator` or `TerminalAppDetector` for blocklist rules -- don't scatter checks through coordinator logic.
+4. **New app/field exclusions go in the evaluator.** Use `SuggestionAvailabilityEvaluator` or `TerminalAppDetector` for blocklist rules - don't scatter checks through coordinator logic.

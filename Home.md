@@ -2,10 +2,10 @@ Tabby is a macOS menu bar app that provides on-device inline autocomplete in any
 
 ## First Time Contributing?
 
-1. **Get building** -- follow [CONTRIBUTING.md](https://github.com/FuJacob/tabby/blob/main/CONTRIBUTING.md) (prerequisites, clone, build, test, lint)
-2. **Understand the loop** -- read [[How Tabby Works]] to see how a keystroke becomes a suggestion
-3. **Pick an issue** -- browse issues labeled [`good first issue`](https://github.com/FuJacob/tabby/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
-4. **Read the right guide** -- use the table below to find the page that matches your task
+1. **Get building** - follow [CONTRIBUTING.md](https://github.com/FuJacob/tabby/blob/main/CONTRIBUTING.md) (prerequisites, clone, build, test, lint)
+2. **Understand the loop** - read [[How Tabby Works]] to see how a keystroke becomes a suggestion
+3. **Pick an issue** - browse issues labeled [`good first issue`](https://github.com/FuJacob/tabby/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+4. **Read the right guide** - use the table below to find the page that matches your task
 
 ## What Do You Want To Do?
 

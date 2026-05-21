@@ -27,9 +27,9 @@ Tabby does not inject code into other processes. It reads their Accessibility tr
    - Caret geometry quality
 
 5. **Diagnose the result:**
-   - **`.unsupported`** -- the app doesn't expose enough AX data. File an issue with the console output.
-   - **`.supported` but caret is wrong** -- check `CaretGeometryQuality`. If `.estimated`, the app lacks precise caret bounds.
-   - **`.supported` and caret is correct but no suggestion** -- the issue is in the generation pipeline, not focus tracking. See [[Debugging Guide]].
+   - **`.unsupported`** - the app doesn't expose enough AX data. File an issue with the console output.
+   - **`.supported` but caret is wrong** - check `CaretGeometryQuality`. If `.estimated`, the app lacks precise caret bounds.
+   - **`.supported` and caret is correct but no suggestion** - the issue is in the generation pipeline, not focus tracking. See [[Debugging Guide]].
 
 ## Adding App-Specific Rules
 
