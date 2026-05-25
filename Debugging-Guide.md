@@ -2,12 +2,12 @@
 
 ## Enable Debug Mode
 
-Pass `-tabby-debug` as a launch argument in Xcode:
+Pass `-cotabby-debug` as a launch argument in Xcode:
 
 1. **Product > Scheme > Edit Scheme > Run > Arguments**
-2. Add `-tabby-debug` to "Arguments Passed On Launch"
+2. Add `-cotabby-debug` to "Arguments Passed On Launch"
 
-This enables `TabbyDebugOptions.isEnabled`, which turns on:
+This enables `CotabbyDebugOptions.isEnabled`, which turns on:
 - Detailed service-level logging (prompt input, raw model output, normalized output)
 - Verbose focus-tracking diagnostics
 - Additional runtime metadata in console output
@@ -18,13 +18,13 @@ Debug logging is gated so that user content never appears in production logs.
 
 Work through this decision tree:
 
-**1. Check the menu bar.** Open Tabby's menu - does the status say anything useful?
+**1. Check the menu bar.** Open Cotabby's menu - does the status say anything useful?
 
-**2. Is Tabby disabled?**
+**2. Is Cotabby disabled?**
 - Globally turned off? Check the "Enable Globally" toggle.
 - App-disabled? The focused app may be in the disabled list. Check Settings > Disabled Apps.
-- Terminal? Tabby automatically blocks terminal emulators (`TerminalAppDetector`).
-- Secure field? Tabby refuses to operate on password fields.
+- Terminal? Cotabby automatically blocks terminal emulators (`TerminalAppDetector`).
+- Secure field? Cotabby refuses to operate on password fields.
 - Missing permissions? Input Monitoring and Accessibility must both be granted.
 
 All these checks live in `SuggestionAvailabilityEvaluator.disabledReason()`.
@@ -34,7 +34,7 @@ All these checks live in `SuggestionAvailabilityEvaluator.disabledReason()`.
 - If `.unsupported` or `.blocked`, the AX tree isn't exposing a usable text field. See [[App Compatibility Notes]].
 
 **4. Is generation running?**
-- With `-tabby-debug`, check Xcode console for prompt/generation output.
+- With `-cotabby-debug`, check Xcode console for prompt/generation output.
 - If the model isn't loaded, check `LlamaRuntimeManager` bootstrap state in the menu bar.
 
 **5. Is the result being suppressed?**
@@ -63,14 +63,14 @@ Check both if you see stale or repeated output.
 
 ## Model Crashes or Produces Empty Output
 
-- **Empty output:** Check `-tabby-debug` console for the raw model response. The normalizer may be stripping everything. If the model returns thinking tokens (e.g., `<think>`) the prompt should suppress them (see `LlamaPromptRenderer`).
+- **Empty output:** Check `-cotabby-debug` console for the raw model response. The normalizer may be stripping everything. If the model returns thinking tokens (e.g., `<think>`) the prompt should suppress them (see `LlamaPromptRenderer`).
 - **Crashes:** Check for `ggml_abort` in the crash log - this usually means an oversized prompt exceeded the context window. Verify model file integrity with `ModelFileValidator`.
 
 ## Chrome / Electron Apps Behave Differently
 
 Chrome and Electron apps recycle Accessibility node identifiers (`CFHash` values) between polls. This makes `elementIdentifier` unreliable for tracking which field is focused.
 
-Tabby works around this using `processIdentifier` + `focusChangeSequence` instead. If you're debugging focus identity issues in these apps, check:
+Cotabby works around this using `processIdentifier` + `focusChangeSequence` instead. If you're debugging focus identity issues in these apps, check:
 - `SuggestionSessionReconciler` - session continuity logic
 - `ContextBuffer` - context accumulation across polls
 
@@ -78,4 +78,4 @@ Tabby works around this using `processIdentifier` + `focusChangeSequence` instea
 
 - **Restart the app.** `PermissionManager` checks are cached at startup.
 - **Check signing.** When running from Xcode, your development team must be configured for entitlements to activate. If the app isn't properly signed, macOS may silently deny Accessibility access.
-- **Check System Settings.** Verify Tabby appears in Privacy & Security > Accessibility and Privacy & Security > Input Monitoring with checkmarks.
+- **Check System Settings.** Verify Cotabby appears in Privacy & Security > Accessibility and Privacy & Security > Input Monitoring with checkmarks.

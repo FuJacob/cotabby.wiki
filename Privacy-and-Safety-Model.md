@@ -1,6 +1,6 @@
 # Privacy and Safety Model
 
-Tabby is designed so that user data never leaves the device. This page explains what Tabby accesses, what it doesn't, and the invariants contributors must preserve.
+Cotabby is designed so that user data never leaves the device. This page explains what Cotabby accesses, what it doesn't, and the invariants contributors must preserve.
 
 ## Core Principle: Everything Stays On-Device
 
@@ -10,7 +10,7 @@ Both suggestion engines run in-process:
 
 There are no network calls in the suggestion pipeline. No telemetry, no analytics, no cloud API.
 
-## What Tabby Reads
+## What Cotabby Reads
 
 Via macOS Accessibility APIs (requires Accessibility permission):
 - **Text value** of the focused field (preceding text, trailing text)
@@ -18,7 +18,7 @@ Via macOS Accessibility APIs (requires Accessibility permission):
 - **Application name** and bundle identifier
 - **Field role/subrole** for capability checks (e.g., is it a text field? is it secure?)
 
-Tabby **refuses to operate on secure fields** - the `isSecure` flag from the AX tree gates this in `FocusSnapshotResolver`.
+Cotabby **refuses to operate on secure fields** - the `isSecure` flag from the AX tree gates this in `FocusSnapshotResolver`.
 
 ## What's Optional
 
@@ -31,11 +31,11 @@ These require explicit user opt-in:
 
 Both are off by default until the user enables them.
 
-## What Tabby Never Does
+## What Cotabby Never Does
 
 - **Never transmits data off-device.** No network calls in the suggestion pipeline.
 - **Never persists prompt content to disk.** Model input/output and field text exist only in memory during generation.
-- **Never logs user content in production.** Debug logging is gated behind the `-tabby-debug` launch argument and `TabbyDebugOptions.isEnabled`. The gate's doc comment explicitly warns about sensitivity.
+- **Never logs user content in production.** Debug logging is gated behind the `-cotabby-debug` launch argument and `CotabbyDebugOptions.isEnabled`. The gate's doc comment explicitly warns about sensitivity.
 - **Never operates in terminals.** Automatic blocklist in `TerminalAppDetector`.
 
 ## Invariants for Contributors
@@ -46,6 +46,6 @@ When adding features, follow these rules:
 
 2. **No network calls in the suggestion pipeline.** If a future feature needs network access, it must be a separate, opt-in subsystem - not wired into the generation path.
 
-3. **Debug logging of user content must be gated.** Use `TabbyDebugOptions.log(_:)` or check `TabbyDebugOptions.isEnabled` before printing anything that could contain user text.
+3. **Debug logging of user content must be gated.** Use `CotabbyDebugOptions.log(_:)` or check `CotabbyDebugOptions.isEnabled` before printing anything that could contain user text.
 
 4. **New app/field exclusions go in the evaluator.** Use `SuggestionAvailabilityEvaluator` or `TerminalAppDetector` for blocklist rules - don't scatter checks through coordinator logic.

@@ -1,7 +1,7 @@
 **[[Home]]**
 
 **Concepts**
-- [[How Tabby Works]]
+- [[How Cotabby Works]]
 - [[Privacy and Safety Model]]
 
 **Guides**
