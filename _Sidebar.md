@@ -10,7 +10,7 @@
 - [[App Compatibility Notes]]
 
 **Repo Docs**
-- [README](https://github.com/FuJacob/tabby/blob/main/README.md)
-- [ARCHITECTURE](https://github.com/FuJacob/tabby/blob/main/ARCHITECTURE.md)
-- [CONTRIBUTING](https://github.com/FuJacob/tabby/blob/main/CONTRIBUTING.md)
-- [RELEASING](https://github.com/FuJacob/tabby/blob/main/RELEASING.md)
+- [README](https://github.com/FuJacob/cotabby/blob/main/README.md)
+- [ARCHITECTURE](https://github.com/FuJacob/cotabby/blob/main/ARCHITECTURE.md)
+- [CONTRIBUTING](https://github.com/FuJacob/cotabby/blob/main/CONTRIBUTING.md)
+- [RELEASING](https://github.com/FuJacob/cotabby/blob/main/RELEASING.md)

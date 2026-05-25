@@ -60,7 +60,7 @@ In `CotabbyTests/SuggestionAvailabilityEvaluatorTests.swift`, add tests for:
 
 If your rule affects the per-app toggle in `Cotabby/UI/MenuBarView.swift`, update the `controlsSection` guard to reflect the new condition.
 
-**Reference:** PR [#127](https://github.com/FuJacob/tabby/pull/127) added terminal app blocking following exactly this pattern: `TerminalAppDetector.swift` (pure helper) + evaluator check + menu bar guard + tests.
+**Reference:** PR [#127](https://github.com/FuJacob/cotabby/pull/127) added terminal app blocking following exactly this pattern: `TerminalAppDetector.swift` (pure helper) + evaluator check + menu bar guard + tests.
 
 ## General Tips
 

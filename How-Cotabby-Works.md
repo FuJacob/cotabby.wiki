@@ -1,6 +1,6 @@
 # How Cotabby Works
 
-This page explains the core systems that make Cotabby work. For file-level reading order and layer boundaries, see [ARCHITECTURE.md](https://github.com/FuJacob/tabby/blob/main/ARCHITECTURE.md).
+This page explains the core systems that make Cotabby work. For file-level reading order and layer boundaries, see [ARCHITECTURE.md](https://github.com/FuJacob/cotabby/blob/main/ARCHITECTURE.md).
 
 ## The Suggestion Pipeline
 
@@ -108,4 +108,4 @@ When modifying the suggestion pipeline, prefer changes in this order:
 4. **`App/Coordinators/`** - orchestration
 5. **`UI/`** - presentation
 
-See [ARCHITECTURE.md](https://github.com/FuJacob/tabby/blob/main/ARCHITECTURE.md) for the full reading order.
+See [ARCHITECTURE.md](https://github.com/FuJacob/cotabby/blob/main/ARCHITECTURE.md) for the full reading order.
