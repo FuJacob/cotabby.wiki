@@ -8,11 +8,59 @@ Pass `-cotabby-debug` as a launch argument in Xcode:
 2. Add `-cotabby-debug` to "Arguments Passed On Launch"
 
 This enables `CotabbyDebugOptions.isEnabled`, which turns on:
+- On-disk JSONL log sinks (see below) in addition to the always-on Console.app stream
 - Detailed service-level logging (prompt input, raw model output, normalized output)
 - Verbose focus-tracking diagnostics
-- Additional runtime metadata in console output
 
 Debug logging is gated so that user content never appears in production logs.
+
+## Structured Logs (JSONL)
+
+With `-cotabby-debug` enabled, Cotabby writes structured JSON-per-line logs that are designed to be filtered with `jq`:
+
+- `~/Library/Logs/Cotabby/cotabby.jsonl` — main event stream. All metadata (request IDs, engine names, token counts, latencies, error reasons) is flattened as top-level fields.
+- `~/Library/Logs/Cotabby/llm-io.jsonl` — full LLM prompts and completions, one record per generation. Shares `request_id` with the main log so a single suggestion can be joined across files.
+- `~/Desktop/cotabby-ax-dump.txt` — most recent Chrome AX tree snapshot. Overwritten on each Chrome focus change.
+- Rotated previous logs: `*.jsonl.1` (one-step rotation at ~10 MB).
+
+**Correlation IDs.** Every prediction gets a `request_id` like `req_a3f9k2lq`, stamped on every log line that touches that request. To pull the complete history of one suggestion:
+
+```bash
+jq 'select(.request_id == "req_a3f9k2lq")' ~/Library/Logs/Cotabby/cotabby.jsonl
+jq 'select(.request_id == "req_a3f9k2lq")' ~/Library/Logs/Cotabby/llm-io.jsonl
+```
+
+**Useful recipes:**
+
+```bash
+# Recent errors across the app
+jq 'select(.level == "error")' ~/Library/Logs/Cotabby/cotabby.jsonl
+
+# Llama generations slower than 500 ms
+jq 'select(.engine == "llama" and .latency_ms > 500)' ~/Library/Logs/Cotabby/llm-io.jsonl
+
+# Coordinator state transitions
+jq 'select(.category == "suggestion" and .stage != null)' ~/Library/Logs/Cotabby/cotabby.jsonl
+
+# Runtime model load/decode events
+jq 'select(.category == "runtime")' ~/Library/Logs/Cotabby/cotabby.jsonl
+```
+
+**Symptom to category map** (jump straight to the right filter):
+
+- Ghost text didn't appear: `suggestion` + `focus`
+- Wrong text inserted: look up the request in `llm-io.jsonl`, then walk `suggestion` for acceptance
+- Model won't load / decode fails: `runtime` + `models`
+- Permission dialog loop: `app` (permission state transitions)
+- Chrome-specific weirdness: start with `~/Desktop/cotabby-ax-dump.txt`, then `focus`
+- Wrong backend chosen: `suggestion` router selection log (`engine`, `fallback_engine`)
+
+**Console.app fallback** (when `-cotabby-debug` wasn't set):
+
+```bash
+log show --predicate 'subsystem == "com.cotabby.app"' --last 10m
+log stream --predicate 'subsystem == "com.cotabby.app"' --level debug
+```
 
 ## Ghost Text Does Not Appear
 

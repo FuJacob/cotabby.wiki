@@ -29,7 +29,7 @@ If the setting affects what the model sees:
 
 **Step 5 - Add UI**
 
-Add a toggle or picker in `Cotabby/UI/SettingsView.swift` and/or `Cotabby/UI/MenuBarView.swift`. Follow the existing binding pattern (see `clipboardContextEnabledBinding` in `MenuBarView` for reference).
+Add a toggle or picker in the appropriate pane under `Cotabby/UI/Settings/Panes/` (e.g., `GeneralPaneView.swift`, `WritingPaneView.swift`, `EngineAndModelPaneView.swift`) and/or `Cotabby/UI/MenuBarView.swift`. Follow the existing binding pattern (see `clipboardContextEnabledBinding` in `MenuBarView` for reference).
 
 **Step 6 - Add tests**
 
@@ -66,5 +66,5 @@ If your rule affects the per-app toggle in `Cotabby/UI/MenuBarView.swift`, updat
 
 - **Build and type-check frequently:** `xcodebuild -scheme Cotabby -destination 'platform=macOS' build`
 - **Run SwiftLint before committing:** `swiftlint lint --quiet`
-- **Test files go in `CotabbyTests/`** and must be registered in `Cotabby.xcodeproj/project.pbxproj` (the `tabby/` directory auto-discovers files, but `CotabbyTests/` uses manual groups)
+- **Test files go in `CotabbyTests/`** — XcodeGen auto-discovers new files under both `Cotabby/` and `CotabbyTests/` from `project.yml`, so no `Cotabby.xcodeproj` edit is needed. Only structural changes (targets, build settings, packages, scheme) require editing `project.yml` and running `xcodegen generate`
 - **Read the file you're modifying** before editing - the file-level `///` comments explain design intent

@@ -49,7 +49,7 @@ Cotabby needs to know which text field is focused, what text is in it, and where
 
 ```mermaid
 flowchart LR
-    A["FocusTracker<br/>(250ms timer)"] --> B["FocusSnapshotResolver<br/>(AX tree walk)"]
+    A["FocusTracker<br/>(polling timer)"] --> B["FocusSnapshotResolver<br/>(AX tree walk)"]
     B --> C["FocusCapabilityResolver<br/>(score candidates)"]
     C --> D["AXTextGeometryResolver<br/>(caret rect)"]
     D --> E["FocusSnapshot<br/>(published)"]
