@@ -6,7 +6,7 @@ Cotabby is designed so that user data never leaves the device. This page explain
 
 Both suggestion engines run in-process:
 - **Apple Intelligence** uses the on-device `FoundationModels` framework
-- **Open Source** runs llama.cpp in-process via `llama.swift`
+- **Open Source** runs llama.cpp in-process via `CotabbyInference`
 
 There are no network calls in the suggestion pipeline. No telemetry, no analytics, no cloud API.
 
@@ -27,9 +27,11 @@ These require explicit user opt-in:
 | Feature | Permission | Gate | Sanitizer |
 |---------|-----------|------|-----------|
 | Clipboard context | None (reads pasteboard) | `isClipboardContextEnabled` setting | `PromptContextSanitizer` |
-| Visual context (OCR) | Screen Recording | Screen Recording system permission | `ScreenshotContextGenerator` pipeline |
+| Visual context (OCR) | Screen Recording | Screen Recording system permission | `OCRTextHygiene` + `PromptContextSanitizer` |
 
 Both are off by default until the user enables them.
+
+Visual context never leaves the device or passes through a model: the screenshot is OCR'd on-device, then the recognized text is cleaned by `OCRTextHygiene` (pure heuristics that drop low-confidence, symbol-noise, and field-echo lines) and sanitized before being folded into the prompt as context. There is no model-summarization step.
 
 ## What Cotabby Never Does
 

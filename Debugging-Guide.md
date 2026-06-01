@@ -111,7 +111,7 @@ Check both if you see stale or repeated output.
 
 ## Model Crashes or Produces Empty Output
 
-- **Empty output:** Check `-cotabby-debug` console for the raw model response. The normalizer may be stripping everything. If the model returns thinking tokens (e.g., `<think>`) the prompt should suppress them (see `LlamaPromptRenderer`).
+- **Empty output:** Check `-cotabby-debug` console for the raw model response. The normalizer may be stripping everything. If the model returns thinking tokens (e.g., `<think>`), `SuggestionTextNormalizer` strips those `<think>…</think>` blocks out of the completion.
 - **Crashes:** Check for `ggml_abort` in the crash log - this usually means an oversized prompt exceeded the context window. Verify model file integrity with `ModelFileValidator`.
 
 ## Chrome / Electron Apps Behave Differently

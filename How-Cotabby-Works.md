@@ -70,7 +70,7 @@ Cotabby supports two generation backends behind the `SuggestionGenerating` proto
 | Engine | Backend | Requires |
 |--------|---------|----------|
 | **Apple Intelligence** | `FoundationModels` framework | macOS 26+, supported hardware |
-| **Open Source** | llama.cpp via `llama.swift` | Any Apple Silicon Mac, downloaded GGUF model |
+| **Open Source** | llama.cpp via `CotabbyInference` | Any Apple Silicon Mac, downloaded GGUF model |
 
 `SuggestionEngineRouter` dispatches to the selected engine. Both engines implement `SuggestionGenerating`:
 

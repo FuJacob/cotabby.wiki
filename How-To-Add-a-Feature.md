@@ -24,7 +24,7 @@ In `Cotabby/Support/SuggestionRequestFactory.swift`, use the new snapshot field 
 **Step 4 - Update the prompt (if needed)**
 
 If the setting affects what the model sees:
-- Open Source: `Cotabby/Support/LlamaPromptRenderer.swift`
+- Open Source: `Cotabby/Support/BaseCompletionPromptRenderer.swift`
 - Apple Intelligence: `Cotabby/Support/FoundationModelPromptRenderer.swift`
 
 **Step 5 - Add UI**
